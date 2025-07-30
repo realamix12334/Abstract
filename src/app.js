@@ -1,23 +1,17 @@
-import { Component } from 'react';
-import {Route, Routes } from 'react-router-dom';
-import Layout from './components/layout';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/header';
 import Body from './components/body';
 import Branches from './components/branches';
+import { useState } from 'react';
 
-class App extends Component {
-  state = {  } 
-  render() { 
-    return (
-      <Routes>
-        <Route path='/' element={<Layout />}>
-          <Route path="/" element={<Body />} />
-          <Route path='/' element={<Header />} /> 
-          <Route path="Branches" element={<Branches />} />
-        </Route>
+export default function App() {
+  const [headerContent, setHeaderContent] = useState("How can we help?");
+
+  return (
+    <Routes>
+        <Header content={headerContent} />
+        <Route path="/" element={<Body setHeaderContent={setHeaderContent} />} />
+        <Route path="/branches" element={<Branches setHeaderContent={setHeaderContent} />} />
       </Routes>
-    );
-  }
+  );
 }
- 
-export default App;

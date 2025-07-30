@@ -3,7 +3,7 @@ import { BsArrowRightShort } from "react-icons/bs";
 
 class Header extends Component {
   constructor(props) {
-    super(props);
+    <h1 className="fw-semibold text-center">{this.props.content}</h1>
     this.state = {
       query: "",
       suggestions: [

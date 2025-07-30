@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 
 class Body extends Component {
     render() { 
+        const { setHeaderContent } = this.props;
         return (
             <>
     <section class="bg-light py-5 text-center">
@@ -16,7 +17,7 @@ class Body extends Component {
                 <div className=" ms-4 mb-5 text-start">
                     <h3>Branches</h3>
                     <p className="text-muted mt-2 fs-4">Abstract lets you manage, version, and document your designs in one place.</p>
-                    <Link to="./branches">Learn More <BsArrowRight /></Link>
+                    <Link to="/branches" onClick={() => setHeaderContent("Branches")}>Learn More <BsArrowRight /></Link>
                 </div>
                 </div>
                 <div className="d-flex col-lg-6 col-md-12 mt-5">
@@ -24,7 +25,7 @@ class Body extends Component {
                 <div className=" ms-4 mb-5 text-start">
                     <h3>Manage your account</h3>
                     <p className="text-muted mt-2 fs-4">Configure your account settings, such as your email, profile details, and password.</p>
-                    <Link to="">Learn More <BsArrowRight /></Link>
+                    <Link to="" onClick={() => setHeaderContent("")}>Learn More <BsArrowRight /></Link>
                 </div>
                 </div>
                 <div className="d-flex col-lg-6 col-md-12 mt-5">
@@ -32,7 +33,7 @@ class Body extends Component {
                 <div className=" ms-4 mb-5 text-start">
                     <h3>Manage organizations, teams, and projects</h3>
                     <p className="text-muted mt-2 fs-4">Use Abstract organizations, teams, and projects to organize your people and your work.</p>
-                    <Link to="">Learn More <BsArrowRight /></Link>
+                    <Link to="" onClick={() => setHeaderContent("")}>Learn More <BsArrowRight /></Link>
                 </div>
                 </div>
                 <div className="d-flex col-lg-6 col-md-12 mt-5">
@@ -40,7 +41,7 @@ class Body extends Component {
                 <div className=" ms-4 mb-5 text-start">
                     <h3>Manage billing</h3>
                     <p className="text-muted mt-2 fs-4">Change subscriptions and payment details.</p>
-                    <Link to="">Learn More <BsArrowRight /></Link>
+                    <Link to="" onClick={() => setHeaderContent("")}>Learn More <BsArrowRight /></Link>
                 </div>
                 </div>
                 <div className="d-flex col-lg-6 col-md-12 mt-5">
@@ -48,7 +49,7 @@ class Body extends Component {
                 <div className=" ms-4 mb-5 text-start">
                     <h3>Authenticate to Abstract</h3>
                     <p className="text-muted mt-2 fs-4">Set up and configure SSO, SCIM, and Just-in-Time provisioning.</p>
-                    <Link to="">Learn More <BsArrowRight /></Link>
+                    <Link to="" onClick={() => setHeaderContent("")}>Learn More <BsArrowRight /></Link>
                 </div>
                 </div>
                 <div className="d-flex col-lg-6 col-md-12 mt-5">
@@ -56,7 +57,7 @@ class Body extends Component {
                 <div className=" ms-4 mb-5 text-start">
                     <h3>Abstract support</h3>
                     <p className="text-muted mt-2 fs-4">Get in touch with a human.</p>
-                    <Link to="">Learn More <BsArrowRight /></Link>
+                    <Link to="" onClick={() => setHeaderContent("")}>Learn More <BsArrowRight /></Link>
                 </div>
                 </div>
             </div>
