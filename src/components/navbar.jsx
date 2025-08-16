@@ -1,16 +1,24 @@
 import React, { useState } from "react";
-import { BsAppIndicator } from "react-icons/bs";
-import { AiOutlineClose } from "react-icons/ai";
+import { BsAppIndicator } from "react-icons/bs";  // Icon
+import { AiOutlineClose } from "react-icons/ai";  // Close icon
+import { useNavigate } from 'react-router-dom';   // Navigation
+import { Link } from 'react-router-dom';          // Internal links
+import './navbar.css';                            // Custom styles
 
 const Navbar = () => {
+  const navigate = useNavigate();
+  
+  // State for toggle menu
   const [isCollapsed, setIsCollapsed] = useState(true);
-
+  
+  // Toggle function
   const toggleNavbar = () => {
     setIsCollapsed(!isCollapsed);
   };
-
+  
   return (
     <nav className="navbar navbar-expand-sm navbar-dark bg-dark py-3">
+      {/* Left brand section */}
       <div className="container-fluid my-2 d-flex align-items-center justify-content-between">  
         <div className="d-flex align-items-center px-lg-5 ms-lg-5">
           <BsAppIndicator className="text-white fs-2 me-2 ms-3" />
@@ -19,6 +27,7 @@ const Navbar = () => {
           <h5 className="text-white mb-0 fs-4 fs-sm-5">Help Center</h5>
         </div>
 
+        {/* Hamburger / Close button */}
         <button
           className="navbar-toggler me-3 border-0"
           type="button"
@@ -35,35 +44,39 @@ const Navbar = () => {
         </button>
       </div>
 
-        <div
-          className={`navbar-collapse bg-dark ${
-            isCollapsed ? "collapse" : "show"
-          } ${!isCollapsed ? "mobile-overlay" : ""}`}
-          id="navbarContent"
-        >
+      {/* Collapsible menu */}
+      <div
+        className={`navbar-collapse bg-dark ${
+          isCollapsed ? "collapse" : "show"
+        } ${!isCollapsed ? "mobile-overlay" : ""}`}
+        id="navbarContent"
+      >
 
-        {/* Mobile */}
+        {/* Mobile menu (only visible on small screens) */}
         <div className="d-flex d-sm-none flex-column align-items-center text-center w-100 py-5 gap-3">
-          <button className="btn text-white fs-3" style={{ background: "none", border: "none" }}>
+          <Link to={'/request'} className="btn text-white fs-3" style={{ background: "none", border: "none" }}>
             Submit a request
-          </button>
+          </Link>
           <hr className="text-white w-50 border-2 m-0" />
           <button
             className="btn text-white fs-3"
             style={{ background: "none", border: "none" }}
+            onClick={() => navigate('./signin')}
           >
             Sign in
           </button>
         </div>
-        {/* Desktop */}
+
+        {/* Desktop menu */}
         <form className="d-none d-sm-flex ms-auto mt-2 mt-sm-0 me-5 text-nowrap px-lg-5">
-          <button className="btn btn-dark btn-outline-light me-3 px-4 fs-4">
+          <Link to={'/request'} className="btn btn-dark btn-outline-light me-3 px-4 fs-4">
             Submit a request
-          </button>
+          </Link>
           <button
             className="btn text-white px-4 fs-4"
             type="button"
             style={{ backgroundColor: "#4C5FD5" }}
+            onClick={() => navigate('./signin')}
           >
             Sign in
           </button>
